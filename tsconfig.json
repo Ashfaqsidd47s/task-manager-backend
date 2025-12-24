@@ -1,0 +1,49 @@
+{
+  "compilerOptions": {
+    // Output
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "declaration": false,               // No .d.ts files needed for app code
+    "sourceMap": true,                  // Helpful for debugging in production
+
+    // Module system (modern ESM)
+    "module": "NodeNext",               // Required for automatic .js extension in output
+    "moduleResolution": "NodeNext",     // Matches Node.js ESM resolution rules
+    "target": "ES2022",                 // Modern target (or ES2021/ESNext)
+
+    // Type safety & best practices
+    "strict": true,
+    "noImplicitAny": true,
+    "noImplicitThis": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "exactOptionalPropertyTypes": true,
+    "noFallthroughCasesInSwitch": true,
+    "noPropertyAccessFromIndexSignature": true,
+
+    // ESM-specific
+    "esModuleInterop": false,           // Keep pure ESM (Prisma works fine)
+    "verbatimModuleSyntax": true,       // Enforces correct import/export syntax
+    "allowSyntheticDefaultImports": true,
+
+    // Prisma compatibility
+    "skipLibCheck": true,               // Skip checking node_modules (faster, safer with Prisma)
+    "allowJs": true,                    // Useful if you have any .js files
+
+    // Performance & cleanliness
+    "incremental": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,          // Import JSON files (e.g., package.json)
+    "isolatedModules": true             // Required for tools like esbuild/tsup
+  },
+  "include": [
+    "src/**/*",
+    "prisma/**/*"                       // Include Prisma schema if you want type checking
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "**/*.test.ts",
+    "**/*.spec.ts"
+  ]
+}
