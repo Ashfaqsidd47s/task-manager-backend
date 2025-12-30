@@ -1,10 +1,10 @@
 import type { Request, Response } from 'express';
-import { prisma } from '../lib/prisma.js';
-import { NotFoundError, ValidationError } from '../utils/error.js';
+import { prisma } from '../lib/prisma';
+import { NotFoundError, ValidationError } from '../utils/error';
 import type z from 'zod';
 import bcrypt from 'bcrypt';
-import type { updatePasswordSchema, updateUserSchema, UserFilter } from '../schemas/user-schema.js';
-import { getUsers } from '../services/user-service.js';
+import type { updatePasswordSchema, updateUserSchema, UserFilter } from '../schemas/user-schema';
+import { getUsers } from '../services/user-service';
 
 export const getMe = async (req: Request, res: Response) => {
     const userId = req.user!.userId; // From auth middleware

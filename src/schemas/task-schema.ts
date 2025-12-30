@@ -1,7 +1,7 @@
 // src/schemas/task.ts
 import { z } from 'zod';
-import { taskPriorityValues, taskStatusValues } from '../types/prisma.js';
-import { frontendDateSchema } from '../utils/date-utils.js';
+import { taskPriorityValues, taskStatusValues } from '../types/prisma';
+import { frontendDateSchema } from '../utils/date-utils';
 
 // Now Zod enums are 100% identical to Prisma
 const taskPrioritySchema = z.enum(taskPriorityValues);

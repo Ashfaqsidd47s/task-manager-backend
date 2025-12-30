@@ -1,10 +1,10 @@
 // src/routes/user.ts
 // Create this file
 import express from 'express';
-import { authenticate } from '../middlewares/auth-middleware.js';
-import { getAllUsers, getMe, updateMe, updatePassword } from '../controllers/user-controller.js';
-import { updatePasswordSchema } from '../schemas/user-schema.js';
-import { validateBody } from '../middlewares/validate-body.js';
+import { authenticate } from '../middlewares/auth-middleware';
+import { getAllUsers, getMe, updateMe, updatePassword } from '../controllers/user-controller';
+import { updatePasswordSchema } from '../schemas/user-schema';
+import { validateBody } from '../middlewares/validate-body';
 
 const router = express.Router();
 

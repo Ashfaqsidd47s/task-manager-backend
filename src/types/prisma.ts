@@ -1,5 +1,5 @@
 // src/types/prisma.ts
-import { TaskPriority, TaskStatus } from '../generated/prisma/enums.js';
+import { TaskPriority, TaskStatus } from '../generated/prisma/enums';
 
 export type { TaskPriority, TaskStatus };
 

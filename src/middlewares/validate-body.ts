@@ -1,7 +1,7 @@
 // src/middlewares/validate.ts
 import type { Request, Response, NextFunction } from 'express';
 import { ZodObject, z } from 'zod';
-import { ValidationError } from '../utils/error.js';
+import { ValidationError } from '../utils/error';
 
 export const validateBody = <T extends ZodObject>(schema: T) => {
     return async (req: Request, _res: Response, next: NextFunction) => {

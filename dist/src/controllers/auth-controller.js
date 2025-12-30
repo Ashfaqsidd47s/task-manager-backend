@@ -1,36 +1,45 @@
-// src/controllers/auth-controller.ts
-// No more validation mess – fully typed!
-import { registerUser, loginUser } from "../services/auth-service";
-import z from "zod";
-// Define schemas once
-export const registerSchema = z.object({
-    name: z.string().min(1, "Name is required"),
-    email: z.string().email("Invalid email format"),
-    password: z.string().min(8, "Password must be at least 8 characters"),
-});
-export const loginSchema = z.object({
-    email: z.string().email("Invalid email format"),
-    password: z.string().min(8, "Password must be at least 8 characters"),
-});
-// Controllers – clean, typed, no try/catch for validation
-export const register = async (req, // Fully typed body!
-res) => {
-    const { name, email, password } = req.body; // TypeScript knows the shape
-    try {
-        const user = await registerUser(name, email, password);
-        res.status(201).json({ data: user });
-    }
-    catch (err) {
-        res.status(400).json({ error: { message: err.message } });
-    }
-};
+import { registerUser, loginUser } from '../services/auth-service';
+import { config } from '../config/index';
 export const login = async (req, res) => {
-    const { email, password } = req.body; // Fully typed
-    try {
-        const data = await loginUser(email, password);
-        res.json({ data });
-    }
-    catch (err) {
-        res.status(401).json({ error: { message: err.message } });
-    }
+    const { token, user } = await loginUser(req.body.email, req.body.password);
+    // Set secure HTTP-only cookie
+    res.cookie('auth_token', token, {
+        httpOnly: true, // Prevents JavaScript access (anti-XSS)
+        secure: config.nodeEnv === 'production', // HTTPS only in prod
+        sameSite: 'strict', // Prevents CSRF
+        maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days in ms
+        path: '/', // Available site-wide
+    });
+    // Send user data (no token in body!)
+    res.status(200).json({
+        message: 'Login successful',
+        user,
+    });
 };
+export const register = async (req, res) => {
+    const { token, user } = await registerUser(req.body.name, req.body.email, req.body.password);
+    // Optional: auto-login after register (common UX)
+    res.cookie('auth_token', token, {
+        httpOnly: true,
+        secure: config.nodeEnv === 'production',
+        sameSite: 'strict',
+        maxAge: 7 * 24 * 60 * 60 * 1000,
+        path: '/',
+    });
+    res.status(201).json({
+        message: 'User registered successfully',
+        user,
+    });
+};
+export const logout = (_req, res) => {
+    res.clearCookie('auth_token', {
+        httpOnly: true,
+        secure: config.nodeEnv === 'production',
+        sameSite: 'strict',
+        path: '/', // must match the path you set it with
+    });
+    res.status(200).json({
+        message: 'Logged out successfully',
+    });
+};
+//# sourceMappingURL=auth-controller.js.map

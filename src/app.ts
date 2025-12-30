@@ -1,11 +1,11 @@
 import express from 'express';
 import cors from 'cors';
-import authRoutes from './routes/auth-routes.js';
-import userRoutes from './routes/user-routes.js';
-import taskRoutes from './routes/task-routes.js';
-import { errorHandler } from './middlewares/error-handler.js';
+import authRoutes from './routes/auth-routes';
+import userRoutes from './routes/user-routes';
+import taskRoutes from './routes/task-routes';
+import { errorHandler } from './middlewares/error-handler';
 import cookieParser from 'cookie-parser';
-import { config } from './config/index.js';
+import { config } from './config/index';
 
 const app = express();
 

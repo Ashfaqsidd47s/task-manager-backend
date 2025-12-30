@@ -1,8 +1,8 @@
 // src/controllers/auth-controller.ts
 import type { Request, Response } from 'express';
-import { registerUser, loginUser } from '../services/auth-service.js';
-import type { RegisterInput, LoginInput } from '../schemas/auth-schema.js';
-import { config } from '../config/index.js';
+import { registerUser, loginUser } from '../services/auth-service';
+import type { RegisterInput, LoginInput } from '../schemas/auth-schema';
+import { config } from '../config/index';
 
 export const login = async (req: Request<{}, {}, LoginInput>, res: Response) => {
     const { token, user } = await loginUser(req.body.email, req.body.password);

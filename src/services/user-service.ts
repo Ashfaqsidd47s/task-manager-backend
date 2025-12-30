@@ -1,6 +1,6 @@
-import { prisma } from '../lib/prisma.js';
-import { userFilterSchema, type UserFilter } from '../schemas/user-schema.js';
-import { NotFoundError } from '../utils/error.js';
+import { prisma } from '../lib/prisma';
+import { userFilterSchema, type UserFilter } from '../schemas/user-schema';
+import { NotFoundError } from '../utils/error';
 
 export const getMyDetails = async (userId: number) => {
     const user = await prisma.user.findUnique({

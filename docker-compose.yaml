@@ -1,0 +1,39 @@
+services:
+    db:
+        image: postgres:16-alpine
+        ports:
+            - ${DB_PORT}:5432
+        environment:
+            - POSTGRES_PASSWORD=${DB_PASSWORD}
+            - POSTGRES_USER=${DB_USER}
+            - POSTGRES_DB=${DB_NAME}
+        volumes:
+            - ./db-data:/var/lib/postgresql/data
+        healthcheck: # Add this block
+            test: ['CMD-SHELL', 'pg_isready -U ${DB_USER} -d ${DB_NAME}'] # Checks if DB is ready to accept connections
+            interval: 5s # How often to check
+            timeout: 5s # Max time for each check
+            retries: 10 # Number of retries before marking unhealthy
+            start_period: 10s # Grace period for initial startup
+    app:
+        build:
+            context: .
+            target: dev
+        ports:
+            - ${PORT:-8000}:8000
+        environment:
+            DATABASE_URL: postgresql://${DB_USER}:${DB_PASSWORD}@db:5432/${DB_NAME}?schema=public
+            NODE_ENV: ${NODE_ENV:-development}
+            PORT: ${PORT}
+            JWT_SECRET: ${JWT_SECRET}
+            SERVER_URL: http://localhost:${PORT:-8000}
+            FRONTEND_URL: ${FRONTEND_URL}
+        volumes:
+            - .:/app
+            - /app/node_modules
+        command: npm run dev # tsx watch src/server.ts
+        depends_on:
+            db:
+                condition: service_healthy
+        env_file:
+            - .env

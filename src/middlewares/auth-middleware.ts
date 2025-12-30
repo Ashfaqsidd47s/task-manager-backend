@@ -1,8 +1,8 @@
 // src/middlewares/auth.ts
 import type { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
-import { config } from '../config/index.js';
-import { UnauthorizedError } from '../utils/error.js';
+import { config } from '../config/index';
+import { UnauthorizedError } from '../utils/error';
 
 const JWT_SECRET = config.jwtSecret;
 

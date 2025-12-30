@@ -1,11 +1,6 @@
 // src/middlewares/error-handler.ts
 import type { Request, Response, NextFunction } from 'express';
-import {
-    ValidationError,
-    UnauthorizedError,
-    ForbiddenError,
-    NotFoundError,
-} from '../utils/error.js';
+import { ValidationError, UnauthorizedError, ForbiddenError, NotFoundError } from '../utils/error';
 
 export const errorHandler = (err: any, _req: Request, res: Response, _next: NextFunction) => {
     // 1. Validation errors (Zod + business rules)

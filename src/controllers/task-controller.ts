@@ -6,12 +6,12 @@ import {
     updateTask,
     deleteTask,
     getTasks,
-} from '../services/task-service.js';
+} from '../services/task-service';
 import {
     type CreateTaskInput,
     type GetTasksFilter,
     type UpdateTaskInput,
-} from '../schemas/task-schema.js';
+} from '../schemas/task-schema';
 
 // Use plain Request – no custom AuthenticatedRequest
 export const createTaskCtrl = async (req: Request<{}, {}, CreateTaskInput>, res: Response) => {

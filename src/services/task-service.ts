@@ -1,14 +1,14 @@
 // src/services/task-service.ts
-import { prisma } from '../lib/prisma.js';
-import { NotFoundError, ForbiddenError, ValidationError } from '../utils/error.js';
+import { prisma } from '../lib/prisma';
+import { NotFoundError, ForbiddenError, ValidationError } from '../utils/error';
 import {
     taskFilterSchema,
     type CreateTaskInput,
     type GetTasksFilter,
     type TaskSortField,
     type UpdateTaskInput,
-} from '../schemas/task-schema.js';
-import { parseFrontendDate } from '../utils/date-utils.js';
+} from '../schemas/task-schema';
+import { parseFrontendDate } from '../utils/date-utils';
 
 export const createTask = async (creatorId: number, data: CreateTaskInput) => {
     // Optional: Check if assignedToId exists

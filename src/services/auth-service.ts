@@ -1,9 +1,9 @@
 // src/services/auth-service.ts
-import { prisma } from '../lib/prisma.js';
+import { prisma } from '../lib/prisma';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
-import { config } from '../config/index.js';
-import { ValidationError } from '../utils/error.js';
+import { config } from '../config/index';
+import { ValidationError } from '../utils/error';
 
 const JWT_SECRET = config.jwtSecret;
 
